@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lớp Anh thầy Kết - Ideas for Essay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFFDF5;
+      --green-pastel: #D8F3DC;
+      --green-main: #52B788;
+      --green-dark: #2D6A4F;
+      --pink-pastel: #FFE5EC;
+      --pink-accent: #FF758F;
+      --yellow-pastel: #FFF3B0;
+      --yellow-border: #F4D35E;
+      --text-main: #333533;
+      --card-shadow: 0 8px 20px rgba(82, 183, 136, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+    body { background: var(--bg-cream); color: var(--text-main); padding-bottom: 50px; background-image: radial-gradient(#d8f3dc 1.5px, transparent 1.5px); background-size: 24px 24px; }
+
+    /* Animations */
+    @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
+    @keyframes bounceSlow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .anim-float { display: inline-block; animation: float 3s ease-in-out infinite; }
+    .anim-bounce { display: inline-block; animation: bounceSlow 2.5s ease-in-out infinite; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #D8F3DC 0%, #FFE5EC 100%);
+      border-bottom: 4px dashed var(--green-main);
+      padding: 22px 16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header h1 { font-size: 1.9rem; font-weight: 900; color: var(--green-dark); letter-spacing: 0.5px; }
+    header p { color: #555; font-weight: 700; margin-top: 4px; font-size: 1rem; }
+    .farm-decor { font-size: 1.8rem; margin: 0 8px; }
+
+    .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+    /* Selector Panel */
+    .selector-box {
+      background: #fff;
+      border: 3px solid var(--green-pastel);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 650px) { .selector-box { grid-template-columns: 1fr; } }
+
+    .select-group label { display: block; font-weight: 800; color: var(--green-dark); margin-bottom: 8px; font-size: 1rem; }
+    select {
+      width: 100%; padding: 12px 16px; border-radius: 14px;
+      border: 2.5px solid var(--green-main); background: var(--bg-cream);
+      font-size: 1rem; font-weight: 700; color: var(--text-main); cursor: pointer; outline: none;
+      transition: 0.2s;
+    }
+    select:focus { border-color: var(--pink-accent); box-shadow: 0 0 0 4px var(--pink-pastel); }
+
+    /* Section Cards */
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--card-shadow);
+      border: 3px solid var(--yellow-pastel);
+    }
+    .card-title {
+      font-size: 1.35rem; font-weight: 900; color: var(--green-dark);
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 18px;
+      border-bottom: 2.5px dashed var(--green-pastel);
+    }
+
+    /* Section 1: Insights */
+    .insight-group {
+      background: var(--bg-cream);
+      border-left: 6px solid var(--green-main);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .insight-group.disadv { border-left-color: var(--pink-accent); background: #FFF9FA; }
+    .insight-group h3 { font-size: 1.15rem; color: var(--green-dark); margin-bottom: 12px; font-weight: 900; }
+    .insight-group.disadv h3 { color: #C9184A; }
+
+    .idea-item { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed #ddd; }
+    .idea-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .idea-main-en { font-weight: 800; font-size: 1.05rem; color: #1B4332; }
+    .idea-main-vi { font-weight: 700; font-size: 0.95rem; color: #666; margin-bottom: 6px; }
+    .idea-sub { margin-left: 14px; margin-top: 6px; font-size: 0.96rem; line-height: 1.5; }
+    .idea-sub-vi { margin-left: 14px; font-size: 0.9rem; color: #6c757d; font-style: italic; }
+
+    /* Section 2: Vocabulary */
+    .vocab-list { display: flex; flex-direction: column; gap: 10px; }
+    .vocab-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-radius: 16px;
+      background: var(--bg-cream); border: 2px solid var(--green-pastel);
+      transition: all 0.25s ease;
+    }
+    .vocab-row.learned {
+      background: #E9F5DB; border-color: var(--green-main);
+      box-shadow: 0 3px 10px rgba(82, 183, 136, 0.15);
+    }
+    .vocab-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .vocab-check { width: 22px; height: 22px; accent-color: var(--green-main); cursor: pointer; flex-shrink: 0; }
+    .v-word { font-weight: 900; font-size: 1.1rem; color: var(--green-dark); }
+    .v-ipa { font-family: monospace; font-size: 0.95rem; color: #D63384; background: var(--pink-pastel); padding: 2px 8px; border-radius: 8px; }
+    .v-pos { font-weight: 800; font-size: 0.85rem; color: #fff; background: var(--green-main); padding: 2px 8px; border-radius: 8px; }
+    .v-mean { font-weight: 700; color: #333; font-size: 1rem; }
+    .vocab-row.learned .v-word::after { content: " 🍎"; }
+
+    .speak-btn {
+      background: var(--yellow-pastel); border: 2px solid var(--yellow-border);
+      border-radius: 50%; width: 38px; height: 38px; font-size: 1.1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: 0.2s; flex-shrink: 0;
+    }
+    .speak-btn:hover { transform: scale(1.12); background: var(--yellow-border); }
+
+    /* Section 3: Bilingual Essay */
+    .essay-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 12px; margin-bottom: 18px; border-bottom: 2.5px dashed var(--green-pastel);
+    }
+    .essay-header h2 { font-size: 1.35rem; font-weight: 900; color: var(--green-dark); }
+    .toggle-btns { display: flex; gap: 8px; }
+    .btn-mode {
+      padding: 8px 16px; border-radius: 12px; border: 2px solid var(--green-main);
+      font-weight: 800; cursor: pointer; background: #fff; color: var(--green-dark); transition: 0.2s;
+    }
+    .btn-mode.active { background: var(--green-main); color: #fff; }
+    .btn-mode.hide-active { background: var(--pink-accent); border-color: var(--pink-accent); color: #fff; }
+
+    .essay-prompt {
+      background: var(--yellow-pastel); padding: 14px 18px; border-radius: 14px;
+      font-weight: 800; color: #5c4d00; margin-bottom: 18px; border: 2px dashed var(--yellow-border);
+    }
+    .para-block {
+      margin-bottom: 18px; padding: 16px; border-radius: 16px;
+      background: var(--bg-cream); border: 2px solid #EAEAEA;
+    }
+    .para-label {
+      display: inline-block; background: var(--pink-pastel); color: #C9184A;
+      font-weight: 900; font-size: 0.85rem; padding: 3px 10px; border-radius: 8px; margin-bottom: 8px;
+    }
+    .para-vi { font-weight: 700; color: #495057; line-height: 1.6; margin-bottom: 10px; font-size: 1rem; }
+    .para-en { font-weight: 700; color: #1B4332; line-height: 1.65; font-size: 1.03rem; background: #F0FFF4; padding: 12px; border-radius: 12px; border-left: 4px solid var(--green-main); }
+
+    /* Practice Box when EN is hidden */
+    .practice-area { display: none; margin-top: 8px; }
+    .practice-area textarea {
+      width: 100%; min-height: 115px; padding: 12px; border-radius: 12px;
+      border: 2.5px dashed var(--pink-accent); background: #fff;
+      font-size: 1rem; line-height: 1.5; resize: vertical; outline: none;
+    }
+    .practice-area textarea:focus { border-style: solid; box-shadow: 0 0 0 4px var(--pink-pastel); }
+    .check-hint-btn {
+      margin-top: 8px; background: var(--yellow-pastel); border: 2px solid var(--yellow-border);
+      padding: 6px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.9rem;
+    }
+    .single-reveal { display: none; margin-top: 8px; }
+
+
+/* Home Button */
+    .home-btn {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      background: #fff;
+      color: var(--green-dark);
+      border: 2.5px solid var(--green-main);
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(45, 106, 79, 0.12);
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+    .home-btn:hover {
+      background: var(--green-main);
+      color: #fff;
+      transform: translateY(-50%) scale(1.05);
+    }
+    @media (max-width: 720px) {
+      .home-btn {
+        position: static;
+        transform: none;
+        margin-bottom: 10px;
+      }
+      .home-btn:hover { transform: scale(1.05); }
+    }
+
+
+
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="https://ketng91.github.io/ielts.lopanhthayket/" class="home-btn" title="Quay về trang chủ">
+    🏡 Home
+  </a>
+  <h1>
+    <span class="farm-decor anim-float">🍎</span>
+    Lớp Anh thầy Kết – Ideas for Essay
+    <span class="farm-decor anim-bounce">🐣</span>
+  </h1>
+  <p>🌾 Nông trại ý tưởng, từ vựng & luyện dịch song ngữ IELTS Writing Task 2 🚜</p>
+</header>
+
+
+<div class="container">
+  <!-- MỤC 1: CHỌN TOPIC & SUBTOPIC -->
+  <div class="selector-box">
+    <div class="select-group">
+      <label for="topicSelect">🌻 1. Chọn Topic học thuật lớn:</label>
+      <select id="topicSelect"></select>
+    </div>
+    <div class="select-group">
+      <label for="subtopicSelect">🥕 2. Chọn Đề bài / Subtopic IELTS:</label>
+      <select id="subtopicSelect"></select>
+    </div>
+  </div>
+
+  <!-- MỤC 2: INSIGHTS -->
+  <div class="card">
+    <div class="card-title">💡 Phân tích Ý tưởng Chuyên sâu (Essay Insights)</div>
+    <div id="insightsContainer"></div>
+  </div>
+
+  <!-- MỤC 3: TỪ VỰNG LIÊN QUAN -->
+  <div class="card">
+    <div class="card-title">📚 Từ vựng liên quan</div>
+    <div class="vocab-list" id="vocabContainer"></div>
+  </div>
+
+  <!-- MỤC 4: BÀI LUẬN SONG NGỮ -->
+  <div class="card">
+    <div class="essay-header">
+      <h2>✍️ Bài luận mẫu Song ngữ & Luyện dịch</h2>
+      <div class="toggle-btns">
+        <button class="btn-mode active" id="btnShowEn" onclick="setEssayMode(true)">👁️ Hiện Tiếng Anh</button>
+        <button class="btn-mode" id="btnHideEn" onclick="setEssayMode(false)">🙈 Ẩn Tiếng Anh (Tập dịch)</button>
+      </div>
+    </div>
+    <div class="essay-prompt" id="essayPrompt"></div>
+    <div id="essayContainer"></div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// KHO DỮ LIỆU TỐI ƯU (Thầy chỉ cần copy thêm object vào mảng này để mở rộng)
+// =========================================================================
+const ESSAY_DATA = [
+  {
+    id: "edu",
+    topic: "Education (Giáo dục)",
+    subtopics: [
+      {
+        id: "uni-vs-voc",
+        title: "University vs. Vocational Training (Đại học hay Học nghề)",
+        prompt: "Topic: Some people believe that university education is the best route to a successful career, while others think vocational training is more practical. Discuss both views and give your own opinion.",
+        insights: [
+          {
+            heading: "📌 University – Main Advantages (Ưu điểm chính của Đại học)",
+            type: "adv",
+            items: [
+              {
+                en: "Provides theoretical and broad knowledge base",
+                vi: "Cung cấp kiến thức lý thuyết và nền tảng rộng",
+                subs: [
+                  { en: "University education focuses on academic and theoretical knowledge across a wide range of subjects.", vi: "Giáo dục đại học tập trung vào kiến thức học thuật và lý thuyết trong nhiều lĩnh vực khác nhau." },
+                  { en: "It helps students develop critical thinking, research skills, and long-term career planning.", vi: "Giúp sinh viên phát triển tư duy phản biện, kỹ năng nghiên cứu và định hướng nghề nghiệp dài hạn." }
+                ]
+              },
+              {
+                en: "Opens doors to higher-paying, white-collar jobs",
+                vi: "Mở đường cho các công việc văn phòng lương cao",
+                subs: [
+                  { en: "A university degree is often required for professional careers such as doctors, engineers, lawyers, or financial analysts.", vi: "Bằng đại học thường là yêu cầu bắt buộc cho các nghề chuyên môn như bác sĩ, kỹ sư, luật sư hoặc chuyên viên tài chính." },
+                  { en: "These positions usually offer stable income, social status, and clear promotion paths.", vi: "Những vị trí này thường có thu nhập ổn định, địa vị xã hội và lộ trình thăng tiến rõ ràng." }
+                ]
+              }
+            ]
+          },
+          {
+            heading: "📌 Vocational Training – Main Advantages (Ưu điểm chính của Đào tạo nghề)",
+            type: "adv",
+            items: [
+              {
+                en: "Focuses on practical skills for specific jobs",
+                vi: "Tập trung vào kỹ năng thực tế cho công việc cụ thể",
+                subs: [
+                  { en: "Vocational training equips students with hands-on experience in trades like mechanics, plumbing, culinary arts, or hospitality.", vi: "Đào tạo nghề cung cấp kinh nghiệm thực hành trong các ngành như cơ khí, sửa ống nước, nấu ăn hoặc dịch vụ khách sạn." },
+                  { en: "It is ideal for those who prefer learning by doing.", vi: "Rất phù hợp với những người thích học qua thực hành." }
+                ]
+              },
+              {
+                en: "Shorter duration and often leads to immediate employment",
+                vi: "Thời gian học ngắn hơn và thường giúp có việc làm ngay",
+                subs: [
+                  { en: "Most vocational programs take only a few months to two years to complete.", vi: "Hầu hết các chương trình nghề chỉ kéo dài từ vài tháng đến hai năm." },
+                  { en: "Graduates can quickly enter the workforce and start earning.", vi: "Học viên có thể nhanh chóng đi làm và bắt đầu kiếm thu nhập." }
+                ]
+              },
+              {
+                en: "Reduces student debt compared to university",
+                vi: "Giảm gánh nặng nợ nần học phí so với đại học",
+                subs: [
+                  { en: "Tuition fees for vocational courses are usually much lower than those for university degrees.", vi: "Hầu hết học phí các khóa đào tạo nghề thường thấp hơn nhiều so với chương trình đại học." },
+                  { en: "This helps young people avoid long-term financial burdens.", vi: "Điều này giúp người trẻ tránh được áp lực tài chính kéo dài." }
+                ]
+              }
+            ]
+          },
+          {
+            heading: "📌 Disadvantages of Vocational Training (Nhược điểm của Đào tạo nghề)",
+            type: "disadv",
+            items: [
+              {
+                en: "Limited academic advancement opportunities",
+                vi: "Hạn chế cơ hội học tập nâng cao",
+                subs: [
+                  { en: "Vocational programs are often focused on immediate job skills rather than academic growth.", vi: "Các chương trình đào tạo nghề thường chỉ tập trung vào kỹ năng làm việc thực tế thay vì phát triển kiến thức học thuật." },
+                  { en: "Graduates may find it difficult to pursue further education, such as a bachelor’s or master’s degree.", vi: "Người học có thể gặp khó khăn nếu muốn tiếp tục học lên đại học hoặc cao học." }
+                ]
+              },
+              {
+                en: "Lower income ceiling in the long term",
+                vi: "Giới hạn thu nhập trong dài hạn",
+                subs: [
+                  { en: "Many vocational jobs offer stable income, but they may not provide high salaries or rapid career advancement.", vi: "Nhiều nghề đào tạo từ chương trình nghề có thu nhập ổn định nhưng không cao và ít cơ hội thăng tiến." },
+                  { en: "Compared to university graduates, vocational workers may earn less over a lifetime.", vi: "So với người có bằng đại học, lao động học nghề có thể kiếm được ít hơn trong suốt sự nghiệp." }
+                ]
+              },
+              {
+                en: "Vulnerability to automation or industry changes",
+                vi: "Dễ bị ảnh hưởng bởi tự động hóa hoặc thay đổi ngành nghề",
+                subs: [
+                  { en: "Jobs requiring manual skills can be replaced by machines or affected by industry shifts.", vi: "Những công việc lao động chân tay dễ bị thay thế bởi máy móc hoặc chịu tác động từ thay đổi của ngành." },
+                  { en: "This can lead to job insecurity without continuous skill updates.", vi: "Điều này có thể dẫn đến nguy cơ mất việc nếu không liên tục cập nhật kỹ năng." }
+                ]
+              },
+              {
+                en: "Narrower scope of knowledge",
+                vi: "Phạm vi kiến thức hạn chế",
+                subs: [
+                  { en: "Vocational learners often lack exposure to broader subjects like economics, philosophy, or critical thinking.", vi: "Người học nghề thường ít được tiếp cận các môn học rộng như kinh tế, triết học hoặc tư duy phản biện." },
+                  { en: "This might limit their adaptability in different career paths.", vi: "Điều này có thể làm giảm khả năng thích nghi khi chuyển ngành nghề." }
+                ]
+              }
+            ]
+          }
+        ],
+        vocab: [
+          { w: "vocational training", ipa: "/voʊˈkeɪʃənl ˈtreɪnɪŋ/", pos: "n.phr", m: "đào tạo nghề" },
+          { w: "theoretical knowledge", ipa: "/ˌθiːəˈretɪkl ˈnɑːlɪdʒ/", pos: "n.phr", m: "kiến thức lý thuyết" },
+          { w: "white-collar job", ipa: "/ˌwaɪt ˈkɑːlər dʒɑːb/", pos: "n.phr", m: "công việc văn phòng, trí óc" },
+          { w: "hands-on experience", ipa: "/ˌhændz ˈɑːn ɪkˈspɪriəns/", pos: "n.phr", m: "kinh nghiệm thực hành thực tế" },
+          { w: "financial burden", ipa: "/faɪˈnænʃl ˈbɜːrdn/", pos: "n.phr", m: "gánh nặng tài chính" },
+          { w: "income ceiling", ipa: "/ˈɪnkʌm ˈsiːlɪŋ/", pos: "n.phr", m: "mức trần thu nhập (giới hạn lương tối đa)" },
+          { w: "vulnerability", ipa: "/ˌvʌlnərəˈbɪləti/", pos: "n", m: "sự dễ bị tổn thương / ảnh hưởng" },
+          { w: "automation", ipa: "/ˌɔːtəˈmeɪʃn/", pos: "n", m: "sự tự động hóa" },
+          { w: "adaptability", ipa: "/əˌdæptəˈbɪləti/", pos: "n", m: "khả năng thích nghi" }
+        ],
+        essay: [
+          {
+            part: "Introduction (Mở bài)",
+            vi: "Trong thị trường lao động cạnh tranh ngày nay, việc lựa chọn giữa giáo dục đại học và đào tạo nghề đã trở thành một chủ đề gây nhiều tranh cãi. Trong khi một số người tin rằng bằng đại học là chìa khóa dẫn đến thành công, những người khác lại ủng hộ việc học nghề thực tế. Bài viết này sẽ thảo luận cả hai quan điểm trước khi đưa ra ý kiến cá nhân rằng cả hai con đường đều có giá trị ngang nhau tùy thuộc vào mục tiêu nghề nghiệp của mỗi người.",
+            en: "In today's competitive job market, choosing between university education and vocational training has become a subject of intense debate. While some believe that a university degree is the key to career success, others advocate for practical trade schools. This essay will discuss both perspectives before concluding that both pathways hold equal value depending on an individual's career goals."
+          },
+          {
+            part: "Body Paragraph 1 – University (Thân bài 1: Lợi ích Đại học)",
+            vi: "Một mặt, giáo dục đại học cung cấp nền tảng kiến thức lý thuyết vững chắc và mở ra cánh cửa đến với các công việc văn phòng lương cao. Thông qua các môn học chuyên sâu, sinh viên rèn luyện được tư duy phản biện và kỹ năng nghiên cứu thiết yếu cho các ngành nghề chuyên môn như y khoa, kỹ thuật hay luật. Hơn nữa, bằng cử nhân thường mang lại địa vị xã hội cao hơn và lộ trình thăng tiến rõ ràng trong dài hạn.",
+            en: "On the one hand, university education provides a solid theoretical knowledge base and opens doors to lucrative white-collar professions. Through in-depth academic study, students cultivate critical thinking and research skills essential for specialized fields such as medicine, engineering, or law. Furthermore, a bachelor's degree often leads to higher social status and clearer promotion paths in the long run."
+          },
+          {
+            part: "Body Paragraph 2 – Vocational Training (Thân bài 2: Lợi ích & Hạn chế Học nghề)",
+            vi: "Mặt khác, đào tạo nghề tập trung vào kỹ năng thực hành cho các công việc cụ thể với thời gian học ngắn hơn và chi phí thấp hơn nhiều. Học viên tốt nghiệp có thể nhanh chóng gia nhập lực lượng lao động mà không phải gánh chịu nợ nần học phí. Tuy nhiên, hạn chế của con đường này là mức trần thu nhập thấp hơn và nguy cơ dễ bị thay thế bởi tự động hóa nếu người lao động không liên tục cập nhật kỹ năng.",
+            en: "On the other hand, vocational training focuses on hands-on skills for specific trades with a much shorter duration and lower tuition fees. Graduates can quickly enter the workforce and start earning without carrying heavy financial burdens. Nevertheless, the drawbacks of this route include a lower income ceiling and high vulnerability to automation unless workers continuously update their skills."
+          },
+          {
+            part: "Conclusion (Kết bài)",
+            vi: "Tóm lại, trong khi đại học nuôi dưỡng chuyên môn học thuật và tiềm năng phát triển lâu dài, đào tạo nghề lại mang đến cơ hội việc làm tức thì và tiết kiệm chi phí. Theo quan điểm của tôi, không có lựa chọn nào vượt trội hoàn toàn; thay vào đó, người trẻ nên chọn hướng đi phù hợp nhất với năng lực và định hướng tương lai của bản thân.",
+            en: "In conclusion, while university education fosters academic expertise and long-term growth potential, vocational training offers immediate employment and cost-efficiency. In my opinion, neither option is universally superior; instead, young people should choose the path that best aligns with their aptitudes and future ambitions."
+          }
+        ]
+      },
+      {
+        id: "gap-year",
+        title: "Taking a Gap Year (Nghỉ một năm trước khi vào Đại học)",
+        prompt: "Topic: In some countries, young people are encouraged to work or travel for a year between finishing high school and starting university studies. Discuss the advantages and disadvantages for young people who decide to do this.",
+        insights: [
+          {
+            heading: "📌 Advantages of Taking a Gap Year (Ưu điểm của Gap Year)",
+            type: "adv",
+            items: [
+              {
+                en: "Broadens horizons and builds independence",
+                vi: "Mở rộng tầm nhìn và xây dựng tính tự lập",
+                subs: [
+                  { en: "Traveling or working exposes teenagers to real-world challenges outside the classroom.", vi: "Đi du lịch hoặc đi làm giúp thanh thiếu niên tiếp xúc với thử thách thực tế ngoài lớp học." },
+                  { en: "They learn to manage finances, solve problems, and adapt to new cultures.", vi: "Các em học cách quản lý tài chính, giải quyết vấn đề và thích nghi với văn hóa mới." }
+                ]
+              },
+              {
+                en: "Clarifies career goals and prevents burnout",
+                vi: "Làm rõ mục tiêu nghề nghiệp và tránh kiệt sức vì học tập",
+                subs: [
+                  { en: "A break after 12 years of schooling refreshes students' minds before intensive university study.", vi: "Quãng nghỉ sau 12 năm đi học giúp làm mới tinh thần trước khi bước vào bậc đại học căng thẳng." },
+                  { en: "Practical work experience helps them choose the right major.", vi: "Kinh nghiệm làm việc thực tế giúp các em chọn đúng chuyên ngành." }
+                ]
+              }
+            ]
+          },
+          {
+            heading: "📌 Disadvantages of Taking a Gap Year (Nhược điểm của Gap Year)",
+            type: "disadv",
+            items: [
+              {
+                en: "Loss of academic momentum",
+                vi: "Mất đà học tập",
+                subs: [
+                  { en: "Being away from books for a whole year can make it hard to readjust to strict study routines.", vi: "Rời xa sách vở cả năm có thể khiến việc thích nghi lại với thói quen học tập nghiêm ngặt trở nên khó khăn." }
+                ]
+              },
+              {
+                en: "Financial strain and delayed graduation",
+                vi: "Áp lực tài chính và tốt nghiệp muộn hơn bạn bè",
+                subs: [
+                  { en: "International travel can be costly if students do not budget carefully.", vi: "Du lịch nước ngoài có thể tốn kém nếu học sinh không lập ngân sách cẩn thận." }
+                ]
+              }
+            ]
+          }
+        ],
+        vocab: [
+          { w: "broaden one's horizons", ipa: "/ˈbrɔːdn wʌnz həˈraɪznz/", pos: "v.phr", m: "mở rộng tầm nhìn, hiểu biết" },
+          { w: "academic momentum", ipa: "/ˌækəˈdemɪk məˈmentəm/", pos: "n.phr", m: "đà học tập" },
+          { w: "burnout", ipa: "/ˈbɜːrnaʊt/", pos: "n", m: "sự kiệt sức (về thể chất lẫn tinh thần)" },
+          { w: "financial strain", ipa: "/faɪˈnænʃl streɪn/", pos: "n.phr", m: "căng thẳng / áp lực tài chính" }
+        ],
+        essay: [
+          {
+            part: "Introduction (Mở bài)",
+            vi: "Ngày càng có nhiều học sinh tốt nghiệp trung học lựa chọn dành một năm để đi làm hoặc du lịch trước khi bước vào giảng đường đại học. Mặc dù trải nghiệm này mang lại sự trưởng thành quý giá, nó cũng tiềm ẩn một số rủi ro nhất định đối với tiến độ học tập.",
+            en: "An increasing number of high school graduates choose to spend a year working or traveling before entering university. While this experience offers valuable personal growth, it also carries certain risks regarding academic progress."
+          },
+          {
+            part: "Body & Conclusion (Thân bài & Kết bài tóm lược)",
+            vi: "Một mặt, một năm trải nghiệm giúp người trẻ rèn luyện tính tự lập, quản lý tài chính và xác định rõ đam mê nghề nghiệp. Mặt khác, việc tạm dừng việc học quá lâu dễ khiến sinh viên mất đi thói quen nghiên cứu và tốn kém chi phí. Tóm lại, một năm gap year sẽ vô cùng bổ ích nếu được lên kế hoạch kỹ lưỡng.",
+            en: "On the one hand, a year of real-world experience helps young people cultivate independence, manage finances, and clarify their career passions. On the other hand, pausing formal education for too long can erode study habits and incur high expenses. In summary, a gap year is highly rewarding provided that it is carefully planned."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "tech",
+    topic: "Technology (Công nghệ)",
+    subtopics: [
+      {
+        id: "ai-in-edu",
+        title: "Artificial Intelligence in Education (Trí tuệ nhân tạo trong Giáo dục)",
+        prompt: "Topic: Artificial Intelligence (AI) is increasingly used in classrooms and self-study. Do the advantages of this trend outweigh the disadvantages?",
+        insights: [
+          {
+            heading: "📌 Advantages of AI in Education (Lợi ích của AI trong giáo dục)",
+            type: "adv",
+            items: [
+              {
+                en: "Personalized learning experiences",
+                vi: "Cá nhân hóa trải nghiệm học tập",
+                subs: [
+                  { en: "AI tools adapt lessons to each student's pace, strengths, and weaknesses.", vi: "Công cụ AI điều chỉnh bài học theo tốc độ, điểm mạnh và điểm yếu của từng học sinh." }
+                ]
+              },
+              {
+                en: "24/7 instant feedback and tutoring",
+                vi: "Phản hồi tức thì và gia sư 24/7",
+                subs: [
+                  { en: "Students can get immediate grammar corrections and explanations anytime.", vi: "Học sinh có thể nhận sửa lỗi ngữ pháp và giải thích ngay lập tức bất cứ lúc nào." }
+                ]
+              }
+            ]
+          },
+          {
+            heading: "📌 Disadvantages of AI in Education (Bất lợi của AI trong giáo dục)",
+            type: "disadv",
+            items: [
+              {
+                en: "Over-reliance and reduced critical thinking",
+                vi: "Sự phụ thuộc quá mức và giảm tư duy phản biện",
+                subs: [
+                  { en: "Relying on AI to write essays can weaken students' independent reasoning and creativity.", vi: "Dựa dẫm vào AI để viết luận có thể làm suy yếu khả năng lập luận độc lập và sáng tạo của học sinh." }
+                ]
+              }
+            ]
+          }
+        ],
+        vocab: [
+          { w: "personalized learning", ipa: "/ˈpɜːrsənəlaɪzd ˈlɜːrnɪŋ/", pos: "n.phr", m: "học tập cá nhân hóa" },
+          { w: "over-reliance", ipa: "/ˌoʊvər rɪˈlaɪəns/", pos: "n", m: "sự phụ thuộc quá mức" },
+          { w: "independent reasoning", ipa: "/ˌɪndɪˈpendənt ˈriːzənɪŋ/", pos: "n.phr", m: "tư duy lập luận độc lập" }
+        ],
+        essay: [
+          {
+            part: "Introduction & Body (Mở bài & Thân bài mẫu)",
+            vi: "Trí tuệ nhân tạo đang nhanh chóng thay đổi phương pháp giảng dạy và tự học hiện đại. Mặc dù sự phụ thuộc quá mức vào AI có thể làm giảm khả năng tư duy độc lập của học sinh, tôi tin rằng lợi ích của việc cá nhân hóa lộ trình học tập và hỗ trợ phản hồi tức thì vượt trội hơn hẳn những bất lợi này.",
+            en: "Artificial Intelligence is rapidly transforming modern teaching and self-study methods. Although over-reliance on AI may diminish students' independent reasoning, I believe that the benefits of personalized learning pathways and instant feedback far outweigh these drawbacks."
+          }
+        ]
+      }
+    ]
+  }
+];
+
+// =========================================================================
+// LOGIC ĐIỀU KHIỂN GIAO DIỆN & TƯƠNG TÁC
+// =========================================================================
+let currentTopicIdx = 0;
+let currentSubIdx = 0;
+let showEnglish = true;
+// Lưu danh sách từ đã thuộc theo key: "topicId_subId_wordIndex"
+let learnedStore = JSON.parse(localStorage.getItem("thayKet_essayVocab") || "{}");
+
+const topicSelect = document.getElementById("topicSelect");
+const subtopicSelect = document.getElementById("subtopicSelect");
+
+function init() {
+  topicSelect.innerHTML = ESSAY_DATA.map((t, idx) => `<option value="${idx}">${t.topic}</option>`).join("");
+  topicSelect.addEventListener("change", (e) => {
+    currentTopicIdx = +e.target.value;
+    currentSubIdx = 0;
+    populateSubtopics();
+    renderAll();
+  });
+  subtopicSelect.addEventListener("change", (e) => {
+    currentSubIdx = +e.target.value;
+    renderAll();
+  });
+  populateSubtopics();
+  renderAll();
+}
+
+function populateSubtopics() {
+  const subs = ESSAY_DATA[currentTopicIdx].subtopics;
+  subtopicSelect.innerHTML = subs.map((s, idx) => `<option value="${idx}">${s.title}</option>`).join("");
+}
+
+function renderAll() {
+  const sub = ESSAY_DATA[currentTopicIdx].subtopics[currentSubIdx];
+  renderInsights(sub.insights);
+  renderVocab(sub);
+  renderEssay(sub);
+}
+
+// 1. Render Insights
+function renderInsights(insights) {
+  const container = document.getElementById("insightsContainer");
+  container.innerHTML = insights.map(group => `
+    <div class="insight-group ${group.type === 'disadv' ? 'disadv' : ''}">
+      <h3>${group.heading}</h3>
+      ${group.items.map(item => `
+        <div class="idea-item">
+          <div class="idea-main-en">• ${item.en}</div>
+          <div class="idea-main-vi">(${item.vi})</div>
+          ${item.subs.map(s => `
+            <div class="idea-sub">→ ${s.en}</div>
+            <div class="idea-sub-vi">(${s.vi})</div>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+}
+
+// 2. Render Vocabulary (Tự động xếp từ đã tick lên đầu, bỏ tick trả về đúng vị trí gốc)
+function renderVocab(sub) {
+  const container = document.getElementById("vocabContainer");
+  const topicId = ESSAY_DATA[currentTopicIdx].id;
+  const subId = sub.id;
+
+  // Gắn index gốc để khôi phục thứ tự chính xác khi bỏ tick
+  const indexedVocab = sub.vocab.map((item, origIdx) => {
+    const key = `${topicId}_${subId}_${origIdx}`;
+    return { ...item, origIdx, key, isLearned: !!learnedStore[key] };
+  });
+
+  // Sắp xếp: đã thuộc lên trên (giữ thứ tự gốc trong từng nhóm)
+  indexedVocab.sort((a, b) => (b.isLearned - a.isLearned) || (a.origIdx - b.origIdx));
+
+  container.innerHTML = indexedVocab.map(v => `
+    <div class="vocab-row ${v.isLearned ? 'learned' : ''}">
+      <div class="vocab-left">
+        <input type="checkbox" class="vocab-check" ${v.isLearned ? 'checked' : ''} onchange="toggleVocab('${v.key}')" title="Đánh dấu đã thuộc">
+        <span class="v-word">${v.w}</span>
+        <span class="v-ipa">${v.ipa}</span>
+        <span class="v-pos">${v.pos}</span>
+        <span class="v-mean">– ${v.m}</span>
+      </div>
+      <button class="speak-btn" onclick="speakWord('${v.w.replace(/'/g, "\\'")}')" title="Nghe phát âm Anh-Mỹ">🔊</button>
+    </div>
+  `).join("");
+}
+
+function toggleVocab(key) {
+  if (learnedStore[key]) delete learnedStore[key];
+  else learnedStore[key] = true;
+  localStorage.setItem("thayKet_essayVocab", JSON.stringify(learnedStore));
+  renderVocab(ESSAY_DATA[currentTopicIdx].subtopics[currentSubIdx]);
+}
+
+function speakWord(text) {
+  if (!('speechSynthesis' in window)) return alert("Trình duyệt không hỗ trợ đọc âm thanh.");
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "en-US";
+  utter.rate = 0.92;
+  window.speechSynthesis.speak(utter);
+}
+
+// 3. Render Bilingual Essay & Practice Mode
+function renderEssay(sub) {
+  document.getElementById("essayPrompt").textContent = sub.prompt;
+  const container = document.getElementById("essayContainer");
+  container.innerHTML = sub.essay.map((p, idx) => `
+    <div class="para-block">
+      <div class="para-label">${p.part}</div>
+      <div class="para-vi">🇻🇳 ${p.vi}</div>
+      <div class="para-en" id="enText_${idx}" style="display: ${showEnglish ? 'block' : 'none'}">🇬🇧 ${p.en}</div>
+      <div class="practice-area" id="pracArea_${idx}" style="display: ${showEnglish ? 'none' : 'block'}">
+        <textarea placeholder="✍️ Viết bản dịch tiếng Anh của em vào đây dựa trên đoạn tiếng Việt phía trên..."></textarea>
+        <button class="check-hint-btn" onclick="toggleSingleAnswer(${idx})">👀 Xem / Ẩn đáp án đoạn này</button>
+        <div class="para-en single-reveal" id="singleAns_${idx}">🇬🇧 ${p.en}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function setEssayMode(isShow) {
+  showEnglish = isShow;
+  document.getElementById("btnShowEn").className = isShow ? "btn-mode active" : "btn-mode";
+  document.getElementById("btnHideEn").className = !isShow ? "btn-mode hide-active" : "btn-mode";
+
+  const count = ESSAY_DATA[currentTopicIdx].subtopics[currentSubIdx].essay.length;
+  for (let i = 0; i < count; i++) {
+    document.getElementById(`enText_${i}`).style.display = isShow ? "block" : "none";
+    document.getElementById(`pracArea_${i}`).style.display = isShow ? "none" : "block";
+    document.getElementById(`singleAns_${i}`).style.display = "none";
+  }
+}
+
+function toggleSingleAnswer(idx) {
+  const el = document.getElementById(`singleAns_${idx}`);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+init();
+</script>
+</body>
+</html>
